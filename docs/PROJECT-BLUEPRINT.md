@@ -11,8 +11,9 @@ and a compiler that writes `app/widget/` for [Zoho Extension Toolkit](https://he
 2. **Complete package** — `npm run build` writes `app/widget/`; `npm run pack`
    runs `zet pack` to produce `dist/*.zip`.
 3. **Content-only widget** — host navigation is not rebuilt inside the iframe.
-4. **AI-ready** — Cursor discovers the sdk-extension-builder skill and rules
-   under `.cursor/`.
+4. **AI-ready** — the sdk-extension-builder skill lives in `.agents/skills/`,
+   with `AGENTS.md` at the root, so Cursor, Claude Code, Codex, Copilot, and
+   other agents discover the same instructions.
 5. **Easy validation** — invalid manifests, missing SDK scripts, and missing
    packaged files fail before handoff.
 
@@ -32,7 +33,8 @@ and a compiler that writes `app/widget/` for [Zoho Extension Toolkit](https://he
 - `src/main.jsx` — widget mounting, fonts/tokens import, and theme listener
 - `scripts/build-extension.mjs` — package compiler
 - `scripts/validate-extension.mjs` — manifest and package checks
-- `.cursor/skills/sdk-extension-builder/` — AI skill for building widgets
+- `.agents/skills/sdk-extension-builder/` — AI skill for building widgets
+- `AGENTS.md`, `CLAUDE.md`, `.cursor/rules/` — agent entry points into that skill
 
 Avoid changing infrastructure for individual widget requirements.
 
@@ -176,8 +178,11 @@ Themes are selected by body classes:
 <body class="ulx-default-mode ulx-dark-mode ulx-cobalt-theme">
 ```
 
-Pages consume theme variables indirectly through Tailwind token classes and
-the PrimeReact overrides in `src/theme/components.css`.
+The host sends the same classes as `user.appearance` at init and as
+`{ type: "bs-theme", appearance: { theme, font, color } }` when appearance
+changes. `listenParentTheme()` applies that payload. Pages consume theme
+variables indirectly through Tailwind token classes and the PrimeReact
+overrides in `src/theme/components.css`.
 
 ## Quality gate
 

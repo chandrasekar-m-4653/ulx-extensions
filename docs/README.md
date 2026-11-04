@@ -1,6 +1,6 @@
 # Docs
 
-Human-readable reference for this Backstage extension starter. Cursor also loads the same contracts from `.cursor/skills/sdk-extension-builder/` and `.cursor/rules/`.
+Human-readable reference for this Backstage extension starter. AI agents load the same contracts from `.agents/skills/sdk-extension-builder/` (see `AGENTS.md`).
 
 | File | Purpose |
 |------|---------|

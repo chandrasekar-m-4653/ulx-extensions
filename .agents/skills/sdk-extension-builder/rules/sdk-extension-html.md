@@ -1,8 +1,3 @@
----
-description: Build Backstage extension widgets with React, PrimeReact, Tailwind tokens, and the required SDK scripts
-alwaysApply: false
----
-
 # SDK Extension HTML
 
 Use React in this starter. Do not emit Ember, web-component, or `Ulx*` component syntax.
@@ -15,7 +10,7 @@ Start the widget document with these scripts in this order, then the application
 ```
 
 - Keep SDK URLs aligned with `src/config/project.config.js`.
-- Use `<html class="h-full">`, `<body class="h-full m-0 ulx-default-mode">`, and a full-size `#root`.
+- Use `<html class="h-full">`, `<body class="h-full m-0 ulx-default-mode">`, and a full-size `#root`. The host applies `user.appearance` and later `{ type: "bs-theme", appearance }` updates. Do not hard-code accent or dark classes.
 - Do not link the legacy ULX editor stylesheet.
 - Use PrimeReact for buttons, inputs, tables, dialogs, tags, and feedback.
 - Compose layout with Tailwind utilities and token classes such as `bg-body`, `bg-surface`, `text-primary`, `border-border`, `flex`, `gap-*`, `p-*`, and `w-full`.

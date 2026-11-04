@@ -1,9 +1,3 @@
----
-description: Author Eventz SDK extension plugin manifests that satisfy server validation
-globs: **/plugin-manifest.json
-alwaysApply: false
----
-
 # SDK Extension Manifest
 
 - Keep `service` as `BACKSTAGE`.
@@ -21,7 +15,7 @@ Mode requirements:
 - `route`: also include `navigationConfig.customPath` and `navigationConfig.url`, both non-empty. `navigationConfig.url` must start with `/app/`.
 - `newTab`: also include `navigationConfig.urlType`; `static` requires `navigationConfig.url`, while `dynamic` requires `navigationConfig.method`.
 - `popup`: also include `popupConfig.position` and `popupConfig.action`.
-- Route-only locations must use `viewMode: "route"`: portal settings left pane, space settings left pane, event settings left pane, and event abstract editor.
+- Route-only locations must use `viewMode: "route"`: portal settings left pane, space settings left pane, space home left pane, event settings left pane, and event abstract editor.
 
 When widget source calls `app.request`:
 
@@ -38,8 +32,15 @@ Supported static locations:
 - `backstage.background.process`
 - `backstage.config.custom.domain`
 - `backstage.exhibitor.menu`
+- `backstage.event.order.menu`
+- `backstage.event.rsvp.guest.menu`
+- `backstage.event.discount.code.menu`
+- `backstage.event.access.code.menu`
+- `backstage.event.speaker.menu`
+- `backstage.event.sponsor.menu`
 - `backstage.portal.settings.left.pane`
 - `backstage.space.settings.left.pane`
+- `backstage.space.home.left.pane`
 - `backstage.floorplan.editor.left.menu`
 - `backstage.event.settings.left.pane`
 - `backstage.portal.settings.payments`

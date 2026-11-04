@@ -15,10 +15,10 @@ Before editing, read:
 - [CLIENT.md](CLIENT.md) for the iframe client API.
 - [API.md](API.md) for Backstage v3 query names and response bodies.
 - [ICONS.md](ICONS.md) for choosing a bs-icons1 key or drawing a matching 24px stroke icon.
-- [rules/sdk-extension-html.mdc](rules/sdk-extension-html.mdc)
-- [rules/sdk-extension-client.mdc](rules/sdk-extension-client.mdc)
-- [rules/sdk-extension-api.mdc](rules/sdk-extension-api.mdc)
-- [rules/sdk-extension-manifest.mdc](rules/sdk-extension-manifest.mdc)
+- [rules/sdk-extension-html.md](rules/sdk-extension-html.md)
+- [rules/sdk-extension-client.md](rules/sdk-extension-client.md)
+- [rules/sdk-extension-api.md](rules/sdk-extension-api.md)
+- [rules/sdk-extension-manifest.md](rules/sdk-extension-manifest.md)
 
 This skill consumes existing widget locations. Adding a new host location requires coordinated changes in the Backstage host and is outside this extension-package workflow.
 
@@ -119,7 +119,7 @@ const app = await ZBackstage.extension.init();
 - Use `app.api` for Backstage v3 APIs. Follow [API.md](API.md): pass documented snake_case query names in the final argument and read the raw REST JSON body.
 - Use `app.request` for connector-backed external APIs. In the same change, add each request hostname to `whiteListedDomains` and each `connection` name to `dcConnectors` in `plugin-manifest.json`.
 - Use `app.storage` for extension state.
-- Use `app.ui` for host notifications, dialogs, panes, and modal lifecycle.
+- Use `app.ui` for host notifications, dialogs, panes, and modal lifecycle. `app.ui.openPane(paneName, data)` opens a product pane. Pane names, supported fields, and the matching toolbar locations are in [CLIENT.md](CLIENT.md).
 - Use `app.widget.render` to open another declared side-pane or modal widget.
 - Use `app.action` and `app.event` only for explicit bidirectional contracts.
 - Render an actionable initialization error instead of leaving a blank iframe.

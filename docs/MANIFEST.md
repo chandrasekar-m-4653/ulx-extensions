@@ -126,6 +126,7 @@ These locations are route-only:
 - `backstage.space.settings.left.pane`
 - `backstage.event.settings.left.pane`
 - `backstage.event.abstract.editor`
+- `backstage.space.home.left.pane`
 
 ## Widget title
 
@@ -180,12 +181,21 @@ await app.request({
 - `backstage.background.process`
 - `backstage.config.custom.domain`
 - `backstage.exhibitor.menu`
+- `backstage.event.order.menu`
+- `backstage.event.rsvp.guest.menu`
+- `backstage.event.discount.code.menu`
+- `backstage.event.access.code.menu`
+- `backstage.event.speaker.menu`
+- `backstage.event.sponsor.menu`
 - `backstage.portal.settings.left.pane`
 - `backstage.space.settings.left.pane`
+- `backstage.space.home.left.pane`
 - `backstage.floorplan.editor.left.menu`
 - `backstage.event.settings.left.pane`
 - `backstage.portal.settings.payments`
 - `backstage.event.ticketing.payments`
 - `backstage.event.abstract.editor`
+
+`backstage.space.home.left.pane` is route-only, like the other left-pane locations. The event `*.menu` locations are toolbar actions, same as `backstage.exhibitor.menu`. A click opens the extension widget. The widget then calls `app.ui.openPane` with the matching pane name from [CLIENT.md](CLIENT.md).
 
 Confirm the supported-location list against current Backstage extension documentation when the host platform may have changed.

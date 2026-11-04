@@ -1,9 +1,3 @@
----
-description: Call Backstage v3 APIs through app.api using documented snake_case query names and raw response bodies
-globs: src/**/*.{js,jsx}
-alwaysApply: false
----
-
 # SDK Extension API
 
 - Call Backstage v3 through `app.api.<operationId>(...pathParams, query)`.

@@ -21,7 +21,7 @@ async function initializeWidget() {
 }
 ```
 
-Initialization augments the Sigma app with metadata and host APIs. Typical metadata includes `portalId`, `eventId`, `spaceId`, and `user`; the exact context depends on the widget location. This starter’s space-settings widget commonly receives `portalId` and `spaceId`.
+Initialization augments the Sigma app with metadata and host APIs. Typical metadata includes `portalId`, `eventId`, `spaceId`, and `user`; the exact context depends on the widget location. This starter’s space-settings widget commonly receives `portalId` and `spaceId`. `user` includes `id`, `email`, `name`, `profileId`, and `appearance` when a signed-in user is present.
 
 Do not use the underlying Sigma `get`, `set`, `remove`, or direct request contract. Use the APIs below.
 
@@ -87,13 +87,55 @@ await app.ui.alert({
 Other lifecycle methods:
 
 ```javascript
-await app.ui.openPane("addExhibitor", data);
+await app.ui.openPane("addRsvpGuest", {
+  email: "guest@example.com",
+  name: "Ada"
+});
 await app.ui.closePane();
 await app.ui.closeModal();
 app.reload();
 ```
 
-`openPane` opens a named first-party Backstage surface. It is different from rendering another extension widget.
+`openPane` opens a named first-party Backstage surface. It does not render another extension widget. The second argument is a plain object. The product copies supported fields and ignores the rest. Call it from the extension widget after that widget has the values. A toolbar menu location opens this widget; the menu click itself does not open the product pane.
+
+| `paneName` | Toolbar location | Supported `data` fields |
+| --- | --- | --- |
+| `addExhibitor` | `backstage.exhibitor.menu` | Exhibitor form values keyed by each field's user-defined name |
+| `addOrder` | `backstage.event.order.menu` | String, number, and boolean order-form fields keyed by user-defined name |
+| `addRsvpGuest` | `backstage.event.rsvp.guest.menu` | `email`, `maxCompanionCount`, `name`, `lastName`, `telephone`, `company`, `designation`. Profile fields may be nested under `userProfile` |
+| `addDiscountCodeGuest` | `backstage.event.discount.code.menu` | `code`, `maxRedemptions`, `canSendInviteMail`, `emailIds` (or `guests[].emailId`) |
+| `addAccessCodeGuest` | `backstage.event.access.code.menu` | Same fields as `addDiscountCodeGuest` |
+| `addSpeaker` | `backstage.event.speaker.menu` | `email`, `country`, `featured`, `name`, `lastName`, `designation`, `company`, `skills`, `description`, `telephone`, `alternateTelephone`, `address` |
+| `addSponsor` | `backstage.event.sponsor.menu` | `companyName`, `websiteUrl`, `amount`, `description`, `sponsorshipTypeId` |
+
+Those toolbar locations accept the same view modes as `backstage.exhibitor.menu`: `sidePane`, `modal`, `newTab`, and `popup`. They are not route pages.
+
+## Appearance
+
+`app.user.appearance` is available to portal, space, and event widgets:
+
+```javascript
+{
+  theme: "ulx-default-mode ulx-dark-mode",
+  font: "lato",
+  color: "ulx-cobalt-theme"
+}
+```
+
+`theme` is `ulx-default-mode`, plus `ulx-dark-mode` when dark mode is active, including a system theme that currently resolves to dark. `font` is `zoho-puvi`, `lato`, `roboto`, or `manrope`. `color` is the selected `ulx-*-theme` class. `ulx-default-theme` selects the default palette and is not added as an accent class.
+
+The frame client applies `user.appearance` before `init()` resolves. Later product changes post:
+
+```javascript
+{ type: "bs-theme", appearance: { theme, font, color } }
+```
+
+`listenParentTheme()` in `src/theme/theme.js` applies that payload. These older messages still work:
+
+```javascript
+{ type: "bs-theme", className: "ulx-default-mode ulx-dark-mode ulx-cobalt-theme" }
+{ type: "bs-theme", dark: true, accent: "ulx-cobalt-theme", font: "lato" }
+```
 
 ## Render another manifest widget
 

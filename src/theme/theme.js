@@ -59,25 +59,36 @@ export function applyTheme({ dark = false, accent = null, font = null } = {}) {
 /**
  * Listen for theme updates from the parent host (iframe embed).
  *
- * Parent may post either:
+ * Parent may post:
+ *   { type: 'bs-theme', appearance: { theme, font, color } }
  *   { type: 'bs-theme', dark, accent, font }
  *   { type: 'bs-theme', className: 'ulx-default-mode ulx-dark-mode ulx-cobalt-theme' }
  */
+function applyAllowedClassList(className) {
+  const body = document.body;
+  ALLOWED_THEME_CLASSES.forEach((c) => body.classList.remove(c));
+  String(className || '')
+    .split(/\s+/)
+    .filter((name) => ALLOWED_THEME_CLASSES.has(name))
+    .forEach((c) => body.classList.add(c));
+  if (!body.classList.contains('ulx-default-mode')) {
+    body.classList.add('ulx-default-mode');
+  }
+}
+
 export function listenParentTheme() {
   const onMessage = (event) => {
     const data = event.data;
     if (!data || data.type !== 'bs-theme') return;
 
+    if (data.appearance && typeof data.appearance === 'object') {
+      const { theme, font, color } = data.appearance;
+      applyAllowedClassList([theme, font, color].filter((value) => typeof value === 'string').join(' '));
+      return;
+    }
+
     if (typeof data.className === 'string') {
-      const body = document.body;
-      ALLOWED_THEME_CLASSES.forEach((c) => body.classList.remove(c));
-      data.className
-        .split(/\s+/)
-        .filter((className) => ALLOWED_THEME_CLASSES.has(className))
-        .forEach((c) => body.classList.add(c));
-      if (!body.classList.contains('ulx-default-mode')) {
-        body.classList.add('ulx-default-mode');
-      }
+      applyAllowedClassList(data.className);
       return;
     }
 

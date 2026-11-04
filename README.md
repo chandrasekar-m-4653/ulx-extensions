@@ -82,7 +82,8 @@ This builds first and then delegates to `zet run`.
 
 - `plugin-manifest.json` — one `backstage.space.settings.left.pane` route widget titled **Welcome widget**, with root `url` `/app/widget/index.html`
 - `src/WelcomeWidget.jsx` — dummy page with SDK init, loading, success, and retryable error states
-- `.cursor/skills/sdk-extension-builder/` — skill, client/manifest docs, and rules for AI-assisted widget work
+- `.agents/skills/sdk-extension-builder/` — skill, client/manifest docs, and rules for AI-assisted widget work (shared by Cursor, Claude Code, Codex, Copilot, Gemini CLI, and other agents)
+- `AGENTS.md` — agent instructions read by most AI coding tools (`CLAUDE.md` imports it)
 - Theme tokens and PrimeReact styling that follow Backstage `ulx-*` body classes
 
 ---
@@ -115,14 +116,23 @@ Accent themes: `ulx-cobalt-theme`, `ulx-cardinal-theme`, `ulx-fern-theme`, `ulx-
 Font classes: `lato`, `lato2`, `roboto`, `manrope`, `zoho-puvi`, `puvi`, `dyslexic`
 (CDN `@font-face` URLs match uls_v2 — see `src/theme/fonts.css`)
 
-Parent app can also `postMessage` into the iframe:
+The host applies `user.appearance` before `init()` resolves and posts later changes into the iframe:
 
 ```js
 iframe.contentWindow.postMessage(
-  { type: 'bs-theme', className: 'ulx-default-mode ulx-dark-mode ulx-cobalt-theme' },
+  {
+    type: 'bs-theme',
+    appearance: {
+      theme: 'ulx-default-mode ulx-dark-mode',
+      font: 'lato',
+      color: 'ulx-cobalt-theme'
+    }
+  },
   '*'
 );
 ```
+
+`theme` is `ulx-default-mode`, plus `ulx-dark-mode` when dark mode is active. `font` is `zoho-puvi`, `lato`, `roboto`, or `manrope`. `color` is the selected `ulx-*-theme` class. `ulx-default-theme` means the default palette and is not added as an accent class. A `className` string, or separate `dark`, `accent`, and `font` fields, is still accepted.
 
 ---
 
@@ -141,8 +151,12 @@ public/
 scripts/
   build-extension.mjs
   validate-extension.mjs
-.cursor/skills/sdk-extension-builder/
-.cursor/rules/
+AGENTS.md             ← shared AI agent instructions
+CLAUDE.md             ← imports AGENTS.md for Claude Code
+.agents/skills/sdk-extension-builder/   ← canonical AI skill
+.claude/skills        → ../.agents/skills (symlink)
+.cursor/skills        → ../.agents/skills (symlink)
+.cursor/rules/        ← Cursor auto-attach pointers into the skill
 docs/
 app/widget/           ← compiled widget (generated)
 dist/                 ← zet pack zip

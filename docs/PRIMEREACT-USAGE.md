@@ -177,11 +177,20 @@ Build a product-style Backstage widget in this blueprint.
 
 ## Theme sync (iframe)
 
-The parent host may set body classes or postMessage:
+The parent host applies `user.appearance` at init and may postMessage later changes:
 
 ```js
-{ type: 'bs-theme', className: 'ulx-default-mode ulx-dark-mode ulx-cobalt-theme' }
+{
+  type: 'bs-theme',
+  appearance: {
+    theme: 'ulx-default-mode ulx-dark-mode',
+    font: 'lato',
+    color: 'ulx-cobalt-theme'
+  }
+}
 ```
+
+A `className` string is still accepted. `listenParentTheme()` applies either payload.
 
 Do not hardcode theme colors in JSX; use `text-primary`, `bg-body`, `border-border`, or CSS variables.
 
