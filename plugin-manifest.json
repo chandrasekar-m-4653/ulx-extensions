@@ -7,6 +7,7 @@
   "modules": {
     "widgets": [
       {
+        "icon": "custom-element",
         "location": "backstage.space.settings.left.pane",
         "id": "space-welcome-widget",
         "title": "Welcome widget",

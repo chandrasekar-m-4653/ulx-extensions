@@ -81,7 +81,7 @@ Start from the starter `plugin-manifest.json`, then add one widget entry per sur
 - Give every widget a stable, unique ID.
 - Match the manifest mode to what the host location can render.
 - Give every widget a non-empty root `url` under `/app/`, including `route` and `newTab`. Use `title` for the widget label. Do not add `labelConfig`.
-- Set `icon` on that widget in the same edit when a 24px `bs-icons1` key matches the project. The value is `bs-icons1` plus the catalog key, for example `"icon": "bs-icons1 tick-thick-icon"`. Omit `icon` when no catalog key matches. Do not invent a class for a drawn SVG.
+- Set `icon` on that widget in the same edit when a 24px `bs-icons1` key matches the project. The value is the catalog key alone, for example `"icon": "tick-thick-icon"`; the host prepends `bs-icons1`. Omit `icon` when no catalog key matches. Do not invent a key for a drawn SVG.
 - When widget code calls `app.request` with a custom URL, add that URL hostname to `whiteListedDomains`.
 - When that call includes `connection`, add the link name inside `dcConnectors` using the configured data center and connector ID. Do not invent those mappings.
 - Ensure every `/app/...` URL resolves to a packaged file.
@@ -95,6 +95,7 @@ Edit `src/WelcomeWidget.jsx` (or replace it) instead of hand-writing packaged HT
 
 - Choose icons for this project, not a generic sample. Search the bs-icons1 catalog first. Save a drawn icon at `public/icons/<action>.svg` and use that file in the widget. Follow [ICONS.md](ICONS.md).
 - Use PrimeReact for interactive controls.
+- For `Dropdown`, follow the Dropdown section in [rules/sdk-extension-html.md](rules/sdk-extension-html.md): controlled `value` plus `onChange={(e) => setX(e.value)}`, explicit `optionLabel`/`optionValue`, and a `value` of the same type as the option values. Keep the `.p-dropdown` block in `src/theme/components.css`; it stops the label rendering as a second bordered box.
 - Use Tailwind and token-backed classes (`bg-body`, `bg-surface`, `text-primary`, `border-border`) for layout.
 - Use `PageLayout` and `PageHeader` for the iframe canvas.
 - Keep ZSDK and `bs-frame-client.js` in `index.html` in that order. Do not add the legacy ULX editor stylesheet.
@@ -137,7 +138,8 @@ Before handoff:
 - Check every HTML file loads ZSDK before the Backstage frame client.
 - Check every `app.request` hostname is in `whiteListedDomains` and every `connection` name is in `dcConnectors`.
 - Check `app.api` calls use documented snake_case query names and read the raw v3 JSON body from [API.md](API.md).
-- Check `icon` is `bs-icons1` plus a real catalog key when one was selected, and every drawn icon the widget uses exists under `public/icons/`.
+- Check `icon` is a bare, real catalog key (no `bs-icons1` prefix) when one was selected, and every drawn icon the widget uses exists under `public/icons/`.
+- Check every `Dropdown` shows the chosen option after selection and renders as one bordered box with the chevron inside.
 - Check controls have labels, keyboard behavior, pending states, and useful errors.
 - Check no credentials or environment-specific secrets are packaged.
 - Exercise initialization and the primary success/failure path in a Backstage iframe when available.

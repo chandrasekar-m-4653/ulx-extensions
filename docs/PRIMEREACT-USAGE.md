@@ -81,7 +81,7 @@ Add these on PrimeReact roots to match the blueprint control heights:
 | Primary / secondary button | `Button` | `outlined`, `text`, `severity` |
 | Text field | `InputText` | Label above via Tailwind |
 | Long text | `InputTextarea` | Show char count as helper text |
-| Select | `Dropdown` | |
+| Select | `Dropdown` | Controlled, `optionLabel` + `optionValue`, matching value type. See [Dropdown](#dropdown) |
 | Checkbox | `Checkbox` | Label beside control |
 | Toggle | `InputSwitch` | On color follows theme / green in product |
 | Status pill | `Tag` | `severity="success"` etc. |
@@ -125,6 +125,40 @@ Dialog footer:
   <Button label="Delete" className="m-size" severity="danger" onClick={onConfirm} />
 </div>
 ```
+
+---
+
+## Dropdown
+
+PrimeReact compares `value` with each option value using strict equality, so the label stays empty when the types differ.
+
+```jsx
+const SIZE_OPTIONS = [
+  { label: '256 × 256 px', value: 256 },
+  { label: '512 × 512 px', value: 512 },
+];
+
+const [size, setSize] = useState(512);
+
+<div className="flex flex-col gap-1.5">
+  <label htmlFor="qr-size" className="text-small font-medium text-text">Download size</label>
+  <Dropdown
+    inputId="qr-size"
+    value={size}
+    options={SIZE_OPTIONS}
+    optionLabel="label"
+    optionValue="value"
+    onChange={(e) => setSize(e.value)}
+    className="m-size w-full"
+  />
+</div>
+```
+
+- Controlled: always pass `value` and set state from `e.value`.
+- Set `optionLabel` and `optionValue`; keep option values primitive.
+- Match types: convert stored or API strings with `Number(...)` / `String(...)` before setting state.
+- Label with `<label htmlFor>` + `inputId`, not by wrapping the Dropdown in `<label>`.
+- `src/theme/components.css` resets the `.p-inputtext` border PrimeReact puts on the label. Without it, the text and the chevron render as two separate boxes. Do not override `.p-dropdown-label` in widget code.
 
 ---
 

@@ -310,6 +310,14 @@ export function validateExtension({ packaged = false } = {}) {
     }
     ids.add(widget.id);
 
+    if (widget.icon !== undefined) {
+      if (typeof widget.icon === 'string' && widget.icon.trim().startsWith('bs-icons1')) {
+        errors.push(`${label}: icon must not include the "bs-icons1" prefix; the host adds it.`);
+      } else if (typeof widget.icon !== 'string' || !/^[\w().-]+$/.test(widget.icon)) {
+        errors.push(`${label}: icon must be a single bs-icons1 catalog key, e.g. "tick-thick-icon".`);
+      }
+    }
+
     if (!widget.location) {
       errors.push(`${label}: location is required.`);
       continue;

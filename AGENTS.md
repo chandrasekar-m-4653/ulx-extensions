@@ -23,6 +23,8 @@ Read the matching rule before editing:
 ## Always
 
 - Use React, PrimeReact, and Tailwind token classes. No Ember, web components, or `Ulx*` syntax.
+- PrimeReact `Dropdown`: controlled `value` + `onChange={(e) => set(e.value)}`, explicit `optionLabel`/`optionValue`, and a `value` of the same type as the options. See the Dropdown section in `rules/sdk-extension-html.md`.
+- Manifest `icon` is a bare `bs-icons1` catalog key (`"tick-thick-icon"`); the host adds the `bs-icons1` prefix.
 - Load `ZSDK.min.js` before `bs-frame-client.js`, and `await ZBackstage.extension.init()` before using host APIs.
 - Every `app.request` hostname goes in `whiteListedDomains`; every `connection` name goes in `dcConnectors`.
 - Never put connector credentials, API secrets, or authorization headers in widget source.

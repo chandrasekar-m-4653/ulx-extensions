@@ -328,12 +328,22 @@
 
 /* -------------------------------------------------------------------------- */
 /* Dropdown / Select                                                          */
+/* The root .p-dropdown is the only bordered box. PrimeReact renders the      */
+/* label as <span class="p-dropdown-label p-inputtext">, so the .p-inputtext  */
+/* rules above would otherwise draw a second box and split off the trigger.   */
 /* -------------------------------------------------------------------------- */
 .p-dropdown {
+  position: relative;
+  display: inline-flex;
+  align-items: stretch;
+  box-sizing: border-box;
+  max-width: 100%;
   background-color: var(--bs-input-bg);
   border: 1px solid var(--bs-input-border);
   border-radius: var(--bs-radius-md);
   min-height: 28px;
+  cursor: pointer;
+  user-select: none;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
@@ -346,11 +356,86 @@
   box-shadow: 0 0 0 2px color-mix(in srgb, var(--bs-input-focus-border) 25%, transparent);
 }
 
-.p-dropdown .p-dropdown-label {
+.p-dropdown.p-disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  background-color: var(--bs-input-disabled-bg);
+}
+
+.p-dropdown .p-dropdown-label,
+.p-dropdown .p-dropdown-label.p-inputtext,
+.p-dropdown .p-dropdown-label.p-inputtext:enabled:hover,
+.p-dropdown .p-dropdown-label.p-inputtext:enabled:focus {
+  display: flex;
+  align-items: center;
+  flex: 1 1 auto;
+  width: 1%;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  border: 0;
+  border-radius: 0;
+  outline: none;
+  background: transparent;
+  box-shadow: none;
+  cursor: inherit;
+  font-family: var(--bs-font-regular);
   font-size: 13px;
+  line-height: 18px;
   color: var(--bs-input-fg);
   padding: 4px 8px;
 }
+
+.p-dropdown .p-dropdown-label.p-placeholder {
+  color: var(--bs-placeholder);
+}
+
+.p-dropdown.p-dropdown-clearable .p-dropdown-label {
+  padding-right: 28px;
+}
+
+.p-dropdown .p-dropdown-trigger {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  border: 0;
+  background: transparent;
+  color: var(--bs-text-secondary);
+}
+
+.p-dropdown .p-dropdown-trigger-icon,
+.p-dropdown .p-dropdown-clear-icon {
+  width: 12px;
+  height: 12px;
+}
+
+.p-dropdown .p-dropdown-clear-icon {
+  position: absolute;
+  top: 50%;
+  right: 32px;
+  margin-top: -6px;
+  color: var(--bs-text-muted);
+  cursor: pointer;
+}
+
+.p-dropdown .p-dropdown-clear-icon:hover {
+  color: var(--bs-text);
+}
+
+/* Sizes — put the size class on the Dropdown, e.g. className="m-size w-full" */
+.p-dropdown.xs-size { min-height: 24px; }
+.p-dropdown.xs-size .p-dropdown-label { padding: 2px 8px; font-size: 12px; }
+.p-dropdown.s-size { min-height: 28px; }
+.p-dropdown.m-size { min-height: 32px; }
+.p-dropdown.m-size .p-dropdown-label { padding: 6px 10px; font-size: 14px; }
+.p-dropdown.l-size { min-height: 36px; }
+.p-dropdown.l-size .p-dropdown-label { padding: 8px 12px; font-size: 14px; }
+.p-dropdown.xl-size { min-height: 40px; }
+.p-dropdown.xl-size .p-dropdown-label { padding: 10px 12px; font-size: 14px; }
 
 .p-dropdown-panel {
   background: var(--bs-surface);
@@ -360,13 +445,57 @@
   color: var(--bs-text);
 }
 
+.p-dropdown-panel .p-dropdown-header {
+  padding: 8px;
+  border-bottom: 1px solid var(--bs-border);
+}
+
+.p-dropdown-panel .p-dropdown-filter-container {
+  position: relative;
+}
+
+.p-dropdown-panel .p-dropdown-filter {
+  padding-right: 28px;
+}
+
+.p-dropdown-panel .p-dropdown-filter-icon {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  margin-top: -6px;
+  width: 12px;
+  height: 12px;
+  color: var(--bs-text-muted);
+}
+
+.p-dropdown-panel .p-dropdown-items-wrapper {
+  overflow: auto;
+}
+
+.p-dropdown-panel .p-dropdown-items {
+  margin: 0;
+  padding: 4px 0;
+  list-style: none;
+}
+
 .p-dropdown-item {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  white-space: nowrap;
   font-size: 13px;
   padding: 8px 12px;
   color: var(--bs-text);
 }
 
-.p-dropdown-item:not(.p-highlight):not(.p-disabled):hover {
+.p-dropdown-panel .p-dropdown-empty-message {
+  padding: 8px 12px;
+  font-size: 13px;
+  color: var(--bs-text-muted);
+}
+
+.p-dropdown-item:not(.p-highlight):not(.p-disabled):hover,
+.p-dropdown-item.p-focus:not(.p-highlight) {
   background: var(--bs-primary-layer2);
   color: var(--bs-primary-text);
 }
@@ -374,6 +503,7 @@
 .p-dropdown-item.p-highlight {
   background: var(--bs-primary-layer3);
   color: var(--bs-primary-text);
+  font-family: var(--bs-font-medium);
 }
 
 /* -------------------------------------------------------------------------- */
