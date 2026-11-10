@@ -4,7 +4,7 @@
 - Include `locale`, `whiteListedDomains`, and `modules.widgets`; use `dcConnectors` when widget code calls `app.request` with `connection`.
 - Every widget needs a non-empty, globally unique `id`, a supported `location`, and a non-empty root `url` that starts with `/app/`.
 - Use `title` as the widget label. Do not add `labelConfig`.
-- When a 24px `bs-icons1` key matches the widget, set `icon` to that key alone in the same edit, for example `"icon": "tick-thick-icon"`. The host prepends `bs-icons1`; never include the prefix. Do not invent a key for an icon drawn into `public/icons/`.
+- When a 24px `bs-icons1` key matches the widget, set `icon` to that key alone, in its exact catalog case, in the same edit, for example `"icon": "tick-thick-icon"`. The host prepends `bs-icons1`; never include the prefix. Do not invent a key for an icon drawn into `public/icons/`.
 - Do not repeat the same full location. A `#suffix` distinguishes instances, while validation still checks the static location before `#`.
 - Declare at most one widget whose static location is `backstage.background.process`.
 - Keep every local widget URL under `/app/` and ensure the referenced file is packaged.

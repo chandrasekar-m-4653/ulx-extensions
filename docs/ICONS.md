@@ -21,7 +21,16 @@ Prefer a 24px stroke key whose name matches the action. Leave the filled 1024 se
 
    The host prepends `bs-icons1` where it renders the icon. Do not write `"bs-icons1 tick-thick-icon"`.
 
-4. The second token must be a key that exists in the sprite. `add-icon-01` is not in this catalog. Nearby keys are `add-user-icon` and `add-on-icon`.
+4. The value must be a key that exists in the sprite, copied character for character. Keys are case-sensitive.
+
+## Keep the key's exact case
+
+Copy the key exactly as it appears in the catalog. Do not capitalise, lowercase, or otherwise normalise it.
+
+- Many keys differ only by case, and the two spellings are different icons. `bold-icon`, `font-size-icon`, `left-align-icon`, and about 20 other lowercase keys are the 24px stroke set. Their capitalised twins (`Bold-icon`, `Font-size-icon`, `Left-align-icon`) are the older 1024 filled set.
+- Some 24px stroke keys start with a capital and must keep it: `User-info-icon-01`, `Event-info-icon-01`, `Tick-icon-01`, `Close-stroke-icon-new`, `Install-icon`, `Privileges-icon`, `Unmute-icon`.
+- `Add-icon-01` exists only with a capital `A`, and it is the 1024 filled set, as is `add-on-icon`. The only 24px stroke add key is `add-user-icon`, which adds a person. For a generic add action, draw `public/icons/add.svg` or use PrimeIcons `pi pi-plus` on the control.
+- A few keys contain spaces (`Live Events`, `Basic details master`). They cannot be used as a manifest `icon`, and `npm run validate` rejects them.
 
 The widget iframe does not load `bs-icons1.js`. The manifest `icon` styles the host menu. Inside the widget, copy the chosen artwork into `public/icons/<action>.svg` with `stroke="currentColor"` so theme tokens apply. PrimeIcons remain available on PrimeReact controls (`icon="pi pi-plus"`).
 
