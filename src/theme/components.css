@@ -759,6 +759,33 @@
   background: var(--bs-primary);
 }
 
+/* Skeleton — the only in-content loading indicator. Shapes mirror the content
+   they stand in for, so the page settles in place instead of announcing a
+   connection step. */
+.p-skeleton {
+  background-color: var(--bs-surface-3);
+  border-radius: var(--bs-radius-sm);
+}
+
+.p-skeleton.p-skeleton-circle {
+  border-radius: 50%;
+}
+
+.p-skeleton::after {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--bs-surface) 60%, transparent),
+    transparent
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .p-skeleton::after {
+    animation: none;
+  }
+}
+
 .p-avatar {
   display: inline-flex;
   align-items: center;

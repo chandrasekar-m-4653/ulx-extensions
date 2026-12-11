@@ -45,6 +45,7 @@ import { Column } from 'primereact/column';
 import { Tag } from 'primereact/tag';
 import { Avatar } from 'primereact/avatar';
 import { ProgressBar } from 'primereact/progressbar';
+import { Skeleton } from 'primereact/skeleton';
 import { Menu } from 'primereact/menu';
 import { Toast } from 'primereact/toast';
 import { Card } from 'primereact/card';
@@ -86,7 +87,8 @@ Add these on PrimeReact roots to match the blueprint control heights:
 | Toggle | `InputSwitch` | On color follows theme / green in product |
 | Status pill | `Tag` | `severity="success"` etc. |
 | User face | `Avatar` | `label="JD"` or `image` |
-| Progress | `ProgressBar` | Thin profile completion |
+| Progress | `ProgressBar` | Thin profile completion; not for loading |
+| Loading | `Skeleton` / `SectionSkeleton` | In-place placeholders shaped like the content. No spinners or "Connecting…" copy |
 | Table | `DataTable` + `Column` | Wrap in bordered white card |
 | Row ⋮ menu | `Menu` + `Button` icon | |
 | Confirm delete | `Dialog` | Footer Cancel + Delete |

@@ -4,6 +4,7 @@ import { Message } from 'primereact/message';
 import { Tag } from 'primereact/tag';
 import PageLayout from './components/layout/PageLayout.jsx';
 import PageHeader from './components/layout/PageHeader.jsx';
+import SectionSkeleton from './components/layout/SectionSkeleton.jsx';
 
 function hostValue(host, keys) {
   for (const key of keys) {
@@ -51,7 +52,7 @@ export default function WelcomeWidget() {
       setError(
         cause && cause.message
           ? cause.message
-          : 'Unable to initialize the Backstage widget.',
+          : 'This page could not be loaded.',
       );
       setStatus('error');
     }
@@ -68,20 +69,14 @@ export default function WelcomeWidget() {
         description="Starter surface for a Backstage space-settings extension. Replace this screen with the page you want to embed."
       />
 
-      {status === 'loading' ? (
-        <Message
-          severity="info"
-          className="w-full"
-          text="Connecting to Backstage…"
-        />
-      ) : null}
+      {status === 'loading' ? <SectionSkeleton rows={1} /> : null}
 
       {status === 'error' ? (
         <section className="flex flex-col gap-4 rounded-lg border border-border bg-surface p-6">
           <Message
             severity="error"
             className="w-full"
-            text={error || 'Unable to initialize the Backstage widget.'}
+            text={error || 'This page could not be loaded.'}
           />
           <div>
             <Button

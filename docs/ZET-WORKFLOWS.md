@@ -342,10 +342,12 @@ This performs:
 
 ```text
 npm run check
-zet pack
+zip app/ and plugin-manifest.json into dist/<project folder>.zip
 ```
 
-The uploadable ZIP is created under `dist/`.
+No ZET login is needed. The script applies the same rules as `zet pack` for
+BACKSTAGE: allowed file extensions only, folder names limited to
+`A-Z a-z 0-9 _ - $`, and a 20 MB package limit.
 
 `npm run zet:pack` is an equivalent explicit command.
 

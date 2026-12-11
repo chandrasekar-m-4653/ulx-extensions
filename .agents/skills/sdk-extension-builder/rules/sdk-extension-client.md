@@ -1,12 +1,14 @@
 # SDK Extension Client
 
 - Load `ZSDK.min.js` before `bs-frame-client.js`.
-- Initialize once and wait for completion before rendering data or enabling actions:
+- Initialize once and wait for completion before rendering host data or enabling actions:
 
 ```javascript
 const app = await ZBackstage.extension.init();
 ```
 
+- Load seamlessly. Render the page header at once and show PrimeReact `Skeleton` placeholders (or `SectionSkeleton`) shaped like the pending content while `init()` and the first data load run. Never show "Connecting to Backstage…", "Initializing…", or similar copy, and never use an info `Message`, `ProgressSpinner`, overlay mask, or full-page spinner for loading. Refreshes keep current content visible; mutations use the `Button` `loading` prop. Details: the Loading states section of CLIENT.md.
+- On initialization failure, show a content-level error ("This page could not be loaded.") with a retry action. Do not mention the SDK or the host connection.
 - Use the augmented `app` APIs; do not call the underlying Sigma `get`, `set`, `remove`, or raw request methods.
 - Read host context from initialized metadata such as `app.portalId`, `app.eventId`, `app.spaceId`, and `app.user`. Treat location-specific metadata as optional unless the selected location guarantees it. `app.user.appearance` is `{ theme, font, color }` with final CSS classes. The host also posts `{ type: "bs-theme", appearance }` when appearance changes.
 - Use `app.api` for Backstage v3 APIs. Follow the API rule: pass documented snake_case query names in the final argument, put write payloads in `body`, and read the raw REST JSON body.

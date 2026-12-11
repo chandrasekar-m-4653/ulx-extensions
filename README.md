@@ -81,7 +81,7 @@ This builds first and then delegates to `zet run`.
 ## What you get
 
 - `plugin-manifest.json` — one `backstage.space.settings.left.pane` route widget titled **Welcome widget**, with root `url` `/app/widget/index.html`
-- `src/WelcomeWidget.jsx` — dummy page with SDK init, loading, success, and retryable error states
+- `src/WelcomeWidget.jsx` — dummy page with SDK init, in-place skeleton loading, success, and retryable error states
 - `.agents/skills/sdk-extension-builder/` — skill, client/manifest docs, and rules for AI-assisted widget work (shared by Cursor, Claude Code, Codex, Copilot, Gemini CLI, and other agents)
 - `AGENTS.md` — agent instructions read by most AI coding tools (`CLAUDE.md` imports it)
 - Theme tokens and PrimeReact styling that follow Backstage `ulx-*` body classes
@@ -159,7 +159,7 @@ CLAUDE.md             ← imports AGENTS.md for Claude Code
 .cursor/rules/        ← Cursor auto-attach pointers into the skill
 docs/
 app/widget/           ← compiled widget (generated)
-dist/                 ← zet pack zip
+dist/                 ← npm run pack zip
 ```
 
 ---
@@ -172,7 +172,7 @@ dist/                 ← zet pack zip
 | `npm run validate` | Validate the plugin manifest and SDK script order |
 | `npm run build` | Compile the widget into `app/widget/` |
 | `npm run check` | Validate then build |
-| `npm run pack` | Check, build, and run `zet pack` → `dist/*.zip` |
+| `npm run pack` | Check, build, and zip `dist/*.zip` (no ZET login needed) |
 | `npm run preview` | Preview the Vite production build |
 | `npm run zet:init` | Create/link a BACKSTAGE app in Sigma |
 | `npm run zet:run` | Build and start the ZET local server |

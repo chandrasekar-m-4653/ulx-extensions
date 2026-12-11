@@ -145,7 +145,13 @@ Respect `ulx-dark-mode` / accent theme classes — use CSS variables, not hardco
 - Circle, solid color + white initials when no image.
 
 ### Progress
-- Thin bar, primary fill on light track (e.g. Profile 8%).
+- Thin bar, primary fill on light track (e.g. Profile 8%). Only for real progress values, never as a loading indicator.
+
+### Loading
+- The widget must feel like part of Backstage: no "Connecting to Backstage…", "Initializing…", or "Loading…" copy, no spinners, no info banners, no overlay masks.
+- Render the page header immediately; show PrimeReact `Skeleton` placeholders in the shape and position of the pending content (`SectionSkeleton` for a standard section card).
+- Skeleton fill is `--bs-surface-3` with a soft shimmer (theme handles light/dark); radius follows the element it stands in for.
+- Refreshes keep current content; button actions use the `Button` `loading` prop.
 
 ---
 

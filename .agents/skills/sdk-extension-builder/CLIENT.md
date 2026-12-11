@@ -25,6 +25,24 @@ Initialization augments the Sigma app with metadata and host APIs. Typical metad
 
 Do not use the underlying Sigma `get`, `set`, `remove`, or direct request contract. Use the APIs below.
 
+## Loading states
+
+The widget renders inside Backstage, so it must load like part of the product, not like a separate app attaching to it.
+
+- Never show connection or setup copy: no "Connecting to Backstage…", "Initializing…", "Loading extension…", or "Please wait". Do not use an info `Message`, banner, or toast for loading.
+- Render `PageLayout` and `PageHeader` immediately. Static titles and descriptions do not wait for `init()`.
+- While `init()` or the first data request is pending, render PrimeReact `Skeleton` placeholders in the place and shape of the content that will replace them. Use `SectionSkeleton` from `src/components/layout/` for a standard section card, or compose `Skeleton` rows, table cells, or a circle avatar to match the real layout. Skeleton colors come from `src/theme/components.css`; do not restyle them in widget code.
+- Do not use `ProgressSpinner`, full-page spinners, overlay masks, or `ProgressBar` for loading. `ProgressBar` is for real progress values only.
+- For a refresh after the first render, keep the current content visible and disable the triggering control or use the PrimeReact `Button` `loading` prop. Do not swap the page back to a skeleton.
+- For a mutation, use the `Button` `loading` prop and disable related controls until `finally`. Report the outcome with `app.ui.notify`.
+- On initialization failure, show an actionable error about the page content ("This page could not be loaded.") with a retry button. Do not mention the SDK, the host connection, or iframes.
+
+```jsx
+{status === 'loading' ? <SectionSkeleton rows={2} /> : null}
+{status === 'error' ? <ErrorState onRetry={initialize} /> : null}
+{status === 'ready' ? <Content app={app} /> : null}
+```
+
 ## Backstage v3 API
 
 Use `app.api` for Zoho Backstage v3 operations. Query names, pagination, and response bodies are defined in [API.md](API.md).
@@ -190,7 +208,7 @@ async function save(button, saveOperation) {
 }
 ```
 
-- Show a visible state while initializing, loading, empty, successful, and failed.
+- Show a visible state while loading, empty, successful, and failed. Loading uses in-place skeletons as described in [Loading states](#loading-states), never connection copy.
 - Use `textContent` for host and remote values.
 - Validate user input before API calls.
 - Do not log secrets, connector responses containing credentials, or unnecessary personal data.

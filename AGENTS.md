@@ -26,6 +26,7 @@ Read the matching rule before editing:
 - PrimeReact `Dropdown`: controlled `value` + `onChange={(e) => set(e.value)}`, explicit `optionLabel`/`optionValue`, and a `value` of the same type as the options. See the Dropdown section in `rules/sdk-extension-html.md`.
 - Manifest `icon` is a bare `bs-icons1` catalog key (`"tick-thick-icon"`); the host adds the `bs-icons1` prefix.
 - Load `ZSDK.min.js` before `bs-frame-client.js`, and `await ZBackstage.extension.init()` before using host APIs.
+- Load seamlessly: header renders at once, pending content shows PrimeReact `Skeleton` placeholders (`SectionSkeleton`). Never show "Connecting to Backstage…"-style copy, spinners, or info messages for loading.
 - Every `app.request` hostname goes in `whiteListedDomains`; every `connection` name goes in `dcConnectors`.
 - Never put connector credentials, API secrets, or authorization headers in widget source.
 

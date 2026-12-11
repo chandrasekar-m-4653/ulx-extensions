@@ -99,7 +99,7 @@ Edit `src/WelcomeWidget.jsx` (or replace it) instead of hand-writing packaged HT
 - Use Tailwind and token-backed classes (`bg-body`, `bg-surface`, `text-primary`, `border-border`) for layout.
 - Use `PageLayout` and `PageHeader` for the iframe canvas.
 - Keep ZSDK and `bs-frame-client.js` in `index.html` in that order. Do not add the legacy ULX editor stylesheet.
-- Show loading, empty, success, and actionable error states.
+- Show loading, empty, success, and actionable error states. Loading is in-place PrimeReact `Skeleton` placeholders (`SectionSkeleton` for a section card) under an immediately rendered header. Never show "Connecting to Backstage…" or other connection copy, spinners, or info messages for loading. See the Loading states section of [CLIENT.md](CLIENT.md).
 - Initialize with `await ZBackstage.extension.init()` before using host APIs. Local `npm start` may run without the host; keep a visible preview fallback.
 
 ```bash
@@ -123,7 +123,7 @@ const app = await ZBackstage.extension.init();
 - Use `app.ui` for host notifications, dialogs, panes, and modal lifecycle. `app.ui.openPane(paneName, data)` opens a product pane. Pane names, supported fields, and the matching toolbar locations are in [CLIENT.md](CLIENT.md).
 - Use `app.widget.render` to open another declared side-pane or modal widget.
 - Use `app.action` and `app.event` only for explicit bidirectional contracts.
-- Render an actionable initialization error instead of leaving a blank iframe.
+- Render an actionable, content-level initialization error ("This page could not be loaded." plus retry) instead of leaving a blank iframe. Do not mention the SDK or host connection.
 - Keep user input and remote values out of `innerHTML` / `dangerouslySetInnerHTML`.
 
 ## 6. Verify as one package
@@ -140,6 +140,7 @@ Before handoff:
 - Check `app.api` calls use documented snake_case query names and read the raw v3 JSON body from [API.md](API.md).
 - Check `icon` is a bare, real catalog key (no `bs-icons1` prefix) when one was selected, and every drawn icon the widget uses exists under `public/icons/`.
 - Check every `Dropdown` shows the chosen option after selection and renders as one bordered box with the chevron inside.
+- Check no loading state shows connection or initialization copy, a spinner, or an info message; loading must be in-place skeletons.
 - Check controls have labels, keyboard behavior, pending states, and useful errors.
 - Check no credentials or environment-specific secrets are packaged.
 - Exercise initialization and the primary success/failure path in a Backstage iframe when available.
